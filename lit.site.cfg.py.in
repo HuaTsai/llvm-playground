@@ -1,0 +1,6 @@
+# 由 CMake 產生到 build/lit.site.cfg.py
+config.llvm_tools_dir = "@LLVM_TOOLS_BINARY_DIR@"
+config.shlib_ext = "@CMAKE_SHARED_MODULE_SUFFIX@"
+config.plugin_dir = "@CMAKE_BINARY_DIR@/lib"
+config.obj_root = "@CMAKE_BINARY_DIR@"
+lit_config.load_config(config, "@CMAKE_SOURCE_DIR@/lit.cfg.py")
