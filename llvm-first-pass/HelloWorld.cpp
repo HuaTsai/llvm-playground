@@ -34,13 +34,23 @@ struct HelloWorld : PassInfoMixin<HelloWorld> {
       return PreservedAnalyses::all();
 
     unsigned NumInsts = 0;
-    for (BasicBlock &BB : F)
+
+    std::unordered_map<std::string, int> mp;
+    for (BasicBlock &BB : F) {
       NumInsts += BB.size();
+      for (Instruction &I : BB) {
+        ++mp[std::string(I.getOpcodeName())];
+      }
+    }
 
     errs() << "Hello from: " << F.getName() << "\n";
     errs() << "  number of arguments: " << F.arg_size() << "\n";
     errs() << "  basic blocks: " << F.size()
            << ", instructions: " << NumInsts << "\n";
+    errs() << "    br: " << mp["br"] << "\n"
+           << "    icmp: " << mp["icmp"] << "\n"
+           << "    ret: " << mp["ret"] << "\n"
+           << "    phi: " << mp["phi"] << "\n";
 
     // 只讀不改，所有 analysis 結果都還有效。
     return PreservedAnalyses::all();
@@ -66,6 +76,12 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
                     return true;
                   }
                   return false;
+                });
+            PB.registerVectorizerStartEPCallback(
+                [](FunctionPassManager &FPM, OptimizationLevel level) {
+                  if (level == OptimizationLevel::O2) {
+                    FPM.addPass(HelloWorld());
+                  }
                 });
           }};
 }
