@@ -16,7 +16,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)   # 給 VS Code 的 build/compile_commands
 include(cmake/AddPassPlugin.cmake)
 
 add_subdirectory(llvm-first-pass)
-# add_subdirectory(llvm-next-pass)   ← 下一個主題時再打開
+add_subdirectory(llvm-const-fold)
 # 新增 pass：建資料夾，在這裡加一行 add_subdirectory
 
 # ---- 5. lit 測試：ninja -C build check 一次跑完所有 pass ----

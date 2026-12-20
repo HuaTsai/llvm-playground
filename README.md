@@ -6,8 +6,8 @@ GPU 編譯器學習路線（LLVM → MLIR → Triton）的 LLVM 實作練習。�
 
 | 主題 | 資料夾 | 狀態 |
 | --- | --- | --- |
-| 1. 跑起第一個 LLVM pass | [`llvm-first-pass/`](llvm-first-pass/) | 進行中 |
-| 2. （下一個主題） | `llvm-next-pass/` | 尚未開始 |
+| 1. 跑起第一個 LLVM pass | [`llvm-first-pass/`](llvm-first-pass/) | 完成（第 5 題待補） |
+| 2. 常數折疊：第一個會修改 IR 的 pass | [`llvm-const-fold/`](llvm-const-fold/) | 進行中 |
 
 ## 環境
 
@@ -42,6 +42,7 @@ llvm-playground/
     HelloWorld.cpp
     CMakeLists.txt          # 只有一行 add_pass_plugin(...)
     test/*.ll
+  llvm-const-fold/          # 主題 2，結構相同
 ```
 
 新增主題：建資料夾，在最上層 `CMakeLists.txt` 加一行 `add_subdirectory`，資料夾裡的 `CMakeLists.txt` 寫 `add_pass_plugin(<名稱> <檔案>.cpp)`。

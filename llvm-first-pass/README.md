@@ -122,19 +122,19 @@ Hello from: main
 
 ## 6. CS 6120 第 1 到 7 課怎麼看
 
-依據 2026 年 10 月到 11 月的編譯器筆記進度（已學 IR 概觀、SSA 概念、資料流分析、DCE 與常數傳播）：
+依據 2026 年 10 月到 11 月的編譯器筆記，以及 12/20 確認的進度（已學 IR 概觀、SSA 概念、dominance frontier、資料流分析、DCE、常數傳播、GVN；還沒學 LVN）：
 
 | 課 | 內容 | 建議 |
 | --- | --- | --- |
 | 1 Welcome & Overview | 課程介紹、實驗評估的陷阱 | 照看 |
 | 2 Representing Programs | CFG、basic block、Bril | 影片快轉；Bril 工具一定要裝 |
-| 3 Local Analysis & Optimization | simple DCE、local value numbering | DCE 跳過；LVN 要看，它是 CSE/GVN 的入門 |
+| 3 Local Analysis & Optimization | simple DCE、local value numbering | DCE 跳過；LVN 要看，順便複習 GVN |
 | 4 Data Flow | 資料流框架與實作作業 | 影片快轉；作業照做 |
-| 5 Global Analysis | dominator、natural loop | 完整看 |
-| 6 Static Single Assignment | 建 SSA（φ 插入、renaming）、出 SSA | 概念快轉；建構演算法那段要看 |
+| 5 Global Analysis | dominator、natural loop | dominator 快轉；natural loop 要看 |
+| 6 Static Single Assignment | 建 SSA（φ 插入、renaming）、出 SSA | φ 插入快轉（用的就是 dominance frontier）；renaming 那段要看 |
 | 7 LLVM | LLVM 介紹、寫 LLVM pass | 完整看；本主題就是它的作業 |
 
-本主題只需要看完第 1、2 課；第 3 到 7 課排在下一個主題。
+本主題只需要看完第 1、2 課；第 3、4 課在主題 2，第 5 到 7 課在之後的主題。
 
 ## 參考
 
