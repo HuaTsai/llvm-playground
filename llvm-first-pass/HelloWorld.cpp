@@ -47,10 +47,8 @@ struct HelloWorld : PassInfoMixin<HelloWorld> {
     errs() << "  number of arguments: " << F.arg_size() << "\n";
     errs() << "  basic blocks: " << F.size()
            << ", instructions: " << NumInsts << "\n";
-    errs() << "    br: " << mp["br"] << "\n"
-           << "    icmp: " << mp["icmp"] << "\n"
-           << "    ret: " << mp["ret"] << "\n"
-           << "    phi: " << mp["phi"] << "\n";
+    for (const auto &[name, count] : mp)
+      errs() << "    " << name << ": " << count << "\n";
 
     // 只讀不改，所有 analysis 結果都還有效。
     return PreservedAnalyses::all();
