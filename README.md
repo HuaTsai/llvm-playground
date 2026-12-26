@@ -2,12 +2,33 @@
 
 GPU 編譯器學習路線（LLVM → MLIR → Triton）的 LLVM 實作練習。每個主題一個資料夾，裡面有說明、可以跑的程式碼、lit 測試，以及要回答的題目。
 
-## 進度
+## 規劃與進度
 
-| 主題 | 資料夾 | 狀態 |
-| --- | --- | --- |
-| 1. 跑起第一個 LLVM pass | [`llvm-first-pass/`](llvm-first-pass/) | 完成（第 5 題待補） |
-| 2. 常數折疊：第一個會修改 IR 的 pass | [`llvm-const-fold/`](llvm-const-fold/) | 進行中 |
+這個 repo 只負責路線裡 LLVM 那一段，目標是學到足夠往 MLIR 走，不是把 LLVM 學完。
+
+**結束條件**，三件事都做得到就收尾：
+
+1. 打開 LLVM 原始碼裡一個真的 pass（例如 `InstCombine` 的某一條規則或 `LICM`），讀得懂它在做什麼。
+2. 自己寫得出一個用到 analysis 的 loop 最佳化，附 lit 測試。
+3. 能把一段 IR 經過 NVPTX backend 變成 PTX，並說得出中間經過哪些階段。
+
+| 主題                                 | 資料夾                                 | 重點                                                        | 狀態                |
+| ------------------------------------ | -------------------------------------- | ----------------------------------------------------------- | ------------------- |
+| 1. 跑起第一個 LLVM pass              | [`llvm-first-pass/`](llvm-first-pass/) | plugin、lit、FileCheck                                      | 完成（第 5 題待補） |
+| 2. 常數折疊：第一個會修改 IR 的 pass | [`llvm-const-fold/`](llvm-const-fold/) | 第一次修改 IR                                               | 進行中              |
+| 3. 死碼消除                          | 未建立                                 | use-def chain、刪除指令的正確做法                           | 未開始              |
+| 4. SSA 與 `mem2reg`                  | 未建立                                 | phi、dominance，後面所有主題的基礎                          | 未開始              |
+| 5. 使用 analysis                     | 未建立                                 | `DominatorTree`、`LoopInfo`、`PreservedAnalyses` 真正的用途 | 未開始              |
+| 6. 一個 loop pass（LICM）            | 未建立                                 | 把前面的主題串起來                                          | 未開始              |
+| 7. 資料流分析                        | 未建立                                 | liveness 或 reaching definitions，對應 CS 6120              | 未開始              |
+| 8. NVPTX backend 導覽                | 未建立                                 | IR 到 PTX，銜接 GPU 那一段                                  | 未開始              |
+
+以主題 1 的份量（約 6 小時）估，主題 3 到 8 大約還要 35 到 40 小時。
+
+這份規劃會隨進度調整：主題 3 之後的內容、順序和數量都還沒定案，每做完一個主題就回頭檢查一次。目前已知可能會動的地方：
+
+- 想早點進 MLIR 的話，主題 7 可以跳過，MLIR 的 dialect 轉換比較少用到手寫的資料流分析。
+- 主題 8 預設只走一遍流程。要讀 SelectionDAG 和 instruction selection 的話會多出兩三個主題，而 Triton 那一段用不太到。
 
 ## 環境
 
@@ -55,7 +76,7 @@ llvm-playground/
 
 1. 讀該主題的 `README.md`，照時間規劃做。
 2. 在 `exercises.md` 每題下面寫答案，推上 GitHub。
-3. 寫完後請 Claude 批改，並產生下一個主題。
+3. 寫完後請 Claude 批改，回頭檢查上面的規劃要不要調整，再產生下一個主題。
 
 ## 參考
 
