@@ -23,6 +23,8 @@
 #include "llvm/Passes/PassPlugin.h"
 #endif
 
+#include <map>
+
 using namespace llvm;
 
 namespace {
@@ -35,7 +37,7 @@ struct HelloWorld : PassInfoMixin<HelloWorld> {
 
     unsigned NumInsts = 0;
 
-    std::unordered_map<std::string, int> mp;
+    std::map<std::string, int> mp;
     for (BasicBlock &BB : F) {
       NumInsts += BB.size();
       for (Instruction &I : BB) {
